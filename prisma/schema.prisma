@@ -1,0 +1,52 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Developer {
+  id         String   @id @default(cuid())
+  name       String
+  email      String   @unique
+  position   String
+  department String
+  joinDate   String
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  projects   Project[]
+}
+
+model Project {
+  id          String     @id @default(cuid())
+  name        String
+  description String
+  status      ProjectStatus @default(PLANNED)
+  priority    Priority     @default(MEDIUM)
+  startDate   String
+  endDate     String
+  budget      String
+  teamLead    String
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+  developers  Developer[]
+}
+
+enum ProjectStatus {
+  PLANNED     // برنامه‌ریزی شده
+  IN_PROGRESS // در حال انجام
+  COMPLETED   // تکمیل شده
+  PAUSED      // متوقف شده
+}
+
+enum Priority {
+  LOW    // کم
+  MEDIUM // متوسط
+  HIGH   // بالا
+  URGENT // فوری
+}
